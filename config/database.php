@@ -1,23 +1,14 @@
 <?php
 
-$host="localhost";
-$dbname="sistema_estudantes_db";
-$username="root";
-$password="";
+$host     = "localhost";
+$dbname   = "sistema_estudantes_db";
+$username = "root";
+$password = "";
 
-try{
-  $pdo = new PDO("mysql:host=$host;dbname=$dbname;charset=utf8mb4",$username,$password);
-
-  $pdo->setAttribute(
-    PDO::ATTR_ERRMODE,
-    PDO::ERRMODE_EXCEPTION
-  );
-
- 
+try {
+    $pdo = new PDO("mysql:host=$host;dbname=$dbname;charset=utf8mb4", $username, $password);
+    $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
+    $pdo->setAttribute(PDO::ATTR_DEFAULT_FETCH_MODE, PDO::FETCH_ASSOC);
 } catch (PDOException $e) {
-
-  die("Erro na ligação: " . $e->getMessage());
-
+    die("Erro na ligação: " . $e->getMessage());
 }
-
-?>
