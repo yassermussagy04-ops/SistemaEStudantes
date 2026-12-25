@@ -499,3 +499,14 @@ body {
 .login-container .campoAp .ver-senha:active {
     transform: translateY(-50%);
 }
+
+.erro-login {
+    margin-bottom: 18px;
+    padding: 10px 12px;
+    font-size: 14px;
+    text-align: center;
+    color: #fff;
+    background: rgba(220, 53, 69, 0.55);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 8px;
+}

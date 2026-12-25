@@ -1,20 +1,29 @@
+<?php
+session_start();
+
+$erro = $_SESSION['erro_login'] ?? '';
+unset($_SESSION['erro_login']);
+?>
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Login Admin</title>
-
-
-<link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="stylesheet" href="../assets/css/style.css">
 </head>
 <body>
- <div class="login-container">
+
+<form class="login-container" action="autenticar.php" method="POST">
     <h1>Login</h1>
     <p>Entre na sua conta</p>
 
+    <?php if ($erro !== ''): ?>
+        <div class="erro-login"><?= htmlspecialchars($erro) ?></div>
+    <?php endif; ?>
+
     <div class="campoAp">
-        <input type="email" id="email" placeholder=" " required>
+        <input type="email" id="email" name="email" placeholder=" " required>
         <label for="email">Email</label>
         <svg class="icone" viewBox="0 0 24 24">
             <rect x="3" y="5" width="18" height="14" rx="2"/>
@@ -23,7 +32,7 @@
     </div>
 
     <div class="campoAp">
-        <input type="password" id="senha" placeholder=" " required>
+        <input type="password" id="senha" name="senha" placeholder=" " required>
         <label for="senha">Senha</label>
         <svg class="icone" viewBox="0 0 24 24">
             <rect x="5" y="11" width="14" height="9" rx="2"/>
@@ -38,7 +47,7 @@
     </div>
 
     <button type="submit">Entrar</button>
-</div>\
+</form>
 
 <script>
 function alternarSenha() {
