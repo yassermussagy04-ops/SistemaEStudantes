@@ -1,3 +1,13 @@
+<?php
+require 'includes/auth.php';
+require 'config/database.php';
+
+$total_estudantes = $pdo->query("SELECT COUNT(*) FROM estudante")->fetchColumn();
+$total_cursos     = $pdo->query("SELECT COUNT(*) FROM curso")->fetchColumn();
+$total_matriculas = $pdo->query("SELECT COUNT(*) FROM matricula")->fetchColumn();
+$total_pendentes  = $pdo->query("SELECT COUNT(*) FROM matricula WHERE estado = 'PENDENTE'")->fetchColumn();
+?>
+
 <!DOCTYPE html>
 <html lang="pt">
 <head>
@@ -12,6 +22,10 @@
 </head>
 <body >
 
+<a class="item-sair" href="Admin/logout.php">
+    <img src="assets/images/seta.png" alt="Seta-saida">
+    <span>Sair</span>
+</a>
     <!-- navegação -->
 
    <div class="navbar-topo">
@@ -36,7 +50,7 @@
       <div class = "slide-container">
 
         <div class="slide-content">
-          <h2>Seja Bem-vindo! <br> Sr. Mirella.</h2>
+         <h2>Seja Bem-vindo! <br> Sr. <?= htmlspecialchars($_SESSION['admin']['nome']) ?>.</h2>
         </div>
 
       </div>
@@ -51,7 +65,7 @@
             <img src="assets/images/estudante.png" alt="Ir para Estudantes">
 </div>
         <p class="card-legenda">Estudantes</p>
-        <p class="card-legenda">1.024</p>
+        <p class="card-legenda"><?= $total_estudantes ?></p>
 </a>
 
     
@@ -60,7 +74,7 @@
             <img src="assets/images/curso.png" alt="Ir para Cursos">
 </div>
         <p class="card-legenda">Cursos</p>
-        <p class="card-legenda">3.024</p>
+       	<p class="card-legenda"><?= $total_cursos ?></p>
 </a>
 
     
@@ -69,7 +83,7 @@
             <img src="assets/images/matricula.png" alt="Ir para Matrículas">
 </div>
         <p class="card-legenda">Matrículas</p>
-        <p class="card-legenda">12.922</p>
+        <p class="card-legenda"><?= $total_matriculas ?></p>
 </a>
 
    
@@ -78,7 +92,7 @@
             <img src="assets/images/matricula.png" alt="Ir para Matrículas">
 </div>
         <p class="card-legenda">Matrículas Pendentes</p>
-        <p class="card-legenda">922</p>
+        <p class="card-legenda"><?= $total_pendentes ?></p>
 </a>
 
 </div>
